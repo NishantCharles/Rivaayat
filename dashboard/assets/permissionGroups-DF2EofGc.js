@@ -1,0 +1,1 @@
+function e(e){let t=new Map;for(let n of e){let e=t.get(n.groupName);e?e.push(n):t.set(n.groupName,[n])}return[...t.entries()].map(([e,t])=>({group:e,permissions:t}))}export{e as t};

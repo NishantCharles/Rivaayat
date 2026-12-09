@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DE3RlOCf.js";var t=e(),n={success:`✓`,error:`✕`,warning:`⚠`,info:`ℹ`};function r({type:e,message:r,className:i=``}){return(0,t.jsxs)(`div`,{className:`alert alert-${e} ${i}`,role:`alert`,children:[(0,t.jsx)(`span`,{style:{fontWeight:600,flexShrink:0},children:n[e]}),(0,t.jsx)(`span`,{children:r})]})}export{r as t};

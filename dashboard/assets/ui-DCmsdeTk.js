@@ -1,0 +1,1 @@
+var e={fontSize:`0.6875rem`,fontWeight:500,letterSpacing:`var(--tracking-button)`,textTransform:`uppercase`,lineHeight:1.2},t={fontSize:`0.6875rem`,fontWeight:500,letterSpacing:`var(--tracking-label)`,textTransform:`uppercase`,color:`var(--color-text-muted)`};export{t as n,e as t};

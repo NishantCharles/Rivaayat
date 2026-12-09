@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-hePW80VL.js";import{n as t}from"./jsx-runtime-DE3RlOCf.js";var n=e(t(),1);function r(e,t,r,i){(0,n.useEffect)(()=>{r>0&&e>Math.max(1,t)&&i(Math.max(1,t))},[e,t,r,i])}export{r as t};

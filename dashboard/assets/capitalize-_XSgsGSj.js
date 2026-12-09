@@ -1,0 +1,1 @@
+function e(e,t){return t===`words`?e.replace(/(^|\s)([a-z])/g,(e,t,n)=>t+n.toUpperCase()):e.replace(/^(\s*)([a-z])/,(e,t,n)=>t+n.toUpperCase())}function t(t,n){let r=t.target;if(t.nativeEvent.isComposing)return r.value;let i=e(r.value,n);if(i!==r.value){let{selectionStart:e,selectionEnd:t}=r;r.value=i,e!==null&&t!==null&&r.setSelectionRange(e,t)}return i}export{e as n,t};
