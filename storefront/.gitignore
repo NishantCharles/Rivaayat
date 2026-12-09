@@ -1,0 +1,30 @@
+# dependencies
+node_modules
+
+# build output
+dist
+*.tsbuildinfo
+
+# local env
+.env
+.env.local
+.env.*.local
+.env.live
+*.local
+
+# editor / OS
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# generated image derivatives — rebuilt from media/ by npm run images
+/public/hero/
+/public/product/
+/public/category/
+/public/journal/
+/public/Sections/
+/public/sections/
+/public/images.json
+
+.claude

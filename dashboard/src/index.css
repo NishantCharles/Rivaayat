@@ -1,0 +1,742 @@
+/* ============================================================
+   RIVAAYAT — Design System
+   Single source of truth for all visual tokens.
+
+   TO CHANGE THE ENTIRE THEME:
+   Edit only the @theme block below.
+   Everything else (colors, fonts, spacing) will update globally.
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ── Fonts ─────────────────────────────────────────────────────
+   Manrope + Inter are loaded via <link> in index.html — NOT with an
+   @import here: Tailwind v4's Vite plugin strips CSS @import rules
+   during build, so the webfont silently never loads in production.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Calone — brand title font (self-hosted) ───────────────── */
+@font-face {
+  font-family: 'Calone';
+  src: url('/fonts/calone.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Design Tokens ──────────────────────────────────────────────
+   The panel wears the storefront's theme (Frontend/Rivaayat-Frontend,
+   src/styles/tokens.css): warm-neutral ink on alabaster, stone hairlines,
+   a madder accent, square corners, and depth from hairlines instead of
+   drop shadows. The names are this app's own; the values are the
+   storefront's. Change a colour there, mirror it here.
+
+   `static` is required: a plain @theme block makes Tailwind v4
+   TREE-SHAKE any variable nothing references yet, so a token such as
+   --color-plum silently resolves to nothing the first time a page
+   reaches for it.
+   ─────────────────────────────────────────────────────────────── */
+@theme static {
+  /* Primary actions are ink, as on the storefront */
+  --color-primary:           #1A1714;
+  --color-primary-hover:     #4A443C;
+  --color-primary-light:     #4A443C;
+  --color-primary-muted:     #F2EDE4;
+
+  /* Madder — links, focus, the one accent */
+  --color-emphasis:          #9C4A21;
+  --color-emphasis-hover:    #7E3A18;
+  --color-emphasis-muted:    #F6EDE6;
+
+  --color-accent:            #9C4A21;
+  --color-accent-hover:      #7E3A18;
+  --color-accent-light:      #F6EDE6;
+
+  /* Heritage marigold stands in for gold */
+  --color-gold:              #C08A2E;
+  --color-gold-hover:        #A5761F;
+  --color-gold-bright:       #C08A2E;
+  --color-gold-muted:        #F8F1E2;
+
+  --color-background:        #FAF8F4;   /* storefront alabaster */
+  --color-surface:           #FFFFFF;
+  --color-surface-raised:    #F2EDE4;   /* bone */
+  --color-surface-overlay:   #E7DFD2;   /* clay */
+  --color-surface-dark:      #1A1714;   /* obsidian */
+
+  --color-text:              #1A1714;
+  --color-text-secondary:    #4A443C;
+  /* 4.5:1 on every ground in the set — the storefront darkened it for AA */
+  --color-text-muted:        #675F53;
+  --color-text-faint:        #9A9081;   /* placeholders and disabled only */
+  --color-text-inverse:      #FAF8F4;
+  --color-text-accent:       #9C4A21;
+  --color-text-gold:         #C08A2E;
+
+  --color-border:            #DDD6CA;
+  --color-border-soft:       #EBE5DA;
+  --color-border-strong:     #9A9081;
+  --color-border-focus:      #1A1714;
+  --color-border-gold:       rgb(192 138 46 / 0.4);
+
+  --color-on-dark:           #FAF8F4;
+  --color-on-dark-muted:     rgb(250 248 244 / 0.62);
+  --color-on-dark-line:      rgb(250 248 244 / 0.16);
+
+  /* Status — muted to sit inside the palette, never traffic-light */
+  --color-success:           #3F6B4A;
+  --color-success-bg:        #EDF3EE;
+  --color-success-border:    #C9D9CD;
+  --color-error:             #9B3226;
+  --color-error-bg:          #F8ECEA;
+  --color-error-border:      #E8C9C4;
+  --color-warning:           #8A6A1F;
+  --color-warning-bg:        #F8F1E2;
+  --color-info:              #2B3A4A;
+  --color-info-bg:           #E9EDF1;
+
+  /* Extra status hues, so order/shipment states that sit side by side
+     in different colours stay distinguishable */
+  --color-indigo:            #3F4166;
+  --color-indigo-bg:         #ECECF3;
+  --color-teal:              #3D5A5B;
+  --color-teal-bg:           #E7EFEE;
+  --color-plum:              #6B3A4F;
+  --color-plum-bg:           #F3EAEE;
+  --color-marigold-text:     #7A5716;
+  --color-marigold-bg:       #F5ECDA;
+
+  /* The wordmark's own colour, from the client's logo — identity only,
+     never a UI colour (storefront --color-brand) */
+  --color-brand:             #0B2312;
+
+  /* Calone ships one weight (400); Manrope carries body and UI */
+  --font-heading:            'Calone', 'Futura', 'Avenir Next', 'Century Gothic', 'Trebuchet MS', sans-serif;
+  --font-body:               'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  /* The logo and nothing else — must not leak into headings */
+  --font-wordmark:           'Cormorant Garamond', 'EB Garamond', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  /* Hard-edged, like the storefront. --radius-round is for the few things
+     that are round by nature (spinner, avatar, toggle knob). */
+  --radius-sm:               0;
+  --radius-md:               0;
+  --radius-lg:               0;
+  --radius-xl:               0;
+  --radius-2xl:              0;
+  --radius-full:             0;
+  --radius-round:            9999px;
+
+  /* Hairlines instead of drop shadows; real shadows only for floating layers */
+  --shadow-sm:               0 0 0 1px #EBE5DA;
+  --shadow-md:               0 0 0 1px #DDD6CA;
+  --shadow-lg:               0 4px 20px rgb(26 23 20 / 0.12);
+  --shadow-xl:               0 4px 30px rgb(26 23 20 / 0.14);
+  --shadow-card:             0 0 0 1px #EBE5DA;
+  --shadow-card-hover:       0 12px 32px -12px rgb(26 23 20 / 0.18);
+  --shadow-gold-glow:        none;
+
+  /* Storefront motion: [EOI] .25s ease-out, .36s submenu curve */
+  --transition-fast:         160ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-base:         250ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow:         360ms cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Control typography — the storefront's uppercase micro-labels */
+  --tracking-label:          0.08em;
+  --tracking-button:         0.14em;
+  --tracking-eyebrow:        0.18em;
+
+  /* Layout */
+  --spacing-container:       1280px;
+  --spacing-section:         5rem;
+}
+
+/* ── Base Styles ──────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Calone ships Regular 400 only. Any heavier weight is SYNTHESISED by the
+     browser, which smears the strokes — presence comes from size and
+     tracking instead, exactly as on the storefront. */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.16;
+    color: var(--color-text);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.006em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img, video {
+    max-width: 100%;
+    display: block;
+  }
+
+  input, textarea, select, button {
+    font-family: inherit;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--color-text-faint); }
+
+  ::selection {
+    background-color: var(--color-accent-light);
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-surface-raised); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-text-secondary); }
+}
+
+/* ── Component Classes ────────────────────────────────────── */
+/* Use these semantic classes in JSX instead of raw Tailwind utilities.
+   They follow the storefront's components.css: hairline boxes, square
+   corners, uppercase tracked micro-labels on every control. */
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 2.5rem;
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    line-height: 1;
+    border-radius: 0;
+    border: 1px solid transparent;
+    padding: 0.8em 1.75em;
+    cursor: pointer;
+    transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+    white-space: nowrap;
+    user-select: none;
+    text-decoration: none;
+  }
+  /* Muted rather than faded, as on the storefront */
+  .btn:disabled {
+    color: var(--color-text-faint);
+    background-color: var(--color-border-soft);
+    border-color: var(--color-border-soft);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Solid ink — the storefront's .btn-solid, for the one action per screen */
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-color: var(--color-primary);
+  }
+  .btn-primary:hover { background-color: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+
+  .btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-text-inverse);
+    border-color: var(--color-accent);
+  }
+  .btn-accent:hover { background-color: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+
+  /* Outline — the storefront's default action */
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-text);
+    border-color: var(--color-text);
+  }
+  .btn-outline:hover { background-color: var(--color-text); color: var(--color-text-inverse); }
+
+  .btn-outline-accent {
+    background-color: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .btn-outline-accent:hover { background-color: var(--color-accent); color: var(--color-text-inverse); }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-text-muted);
+    border-color: transparent;
+  }
+  .btn-ghost:hover { color: var(--color-accent); }
+
+  .btn-danger {
+    background-color: var(--color-error);
+    color: var(--color-text-inverse);
+    border-color: var(--color-error);
+  }
+  .btn-danger:hover { opacity: 0.9; }
+
+  .btn-sm { min-height: 2.25rem; padding: 0.65em 1.25em; }
+  .btn-lg { min-height: 3rem; padding: 1em 2.5em; }
+  .btn-xl { min-height: 3.25rem; padding: 1.1em 2.75em; }
+  .btn-icon { padding: 0.625rem; }
+  .btn-icon-sm { padding: 0.375rem; }
+  .btn-full { width: 100%; }
+
+  /* ── Form Elements ───────────────────────────────────── */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* The storefront's .field-label */
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .label-required::after {
+    content: ' *';
+    color: var(--color-error);
+  }
+
+  .input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+  }
+  .input::placeholder { color: var(--color-text-faint); }
+  .input:hover { border-color: var(--color-text-faint); }
+  .input:focus {
+    border-color: var(--color-border-focus);
+    box-shadow: inset 0 0 0 1px var(--color-border-focus);
+  }
+  .input:disabled {
+    background-color: var(--color-surface-raised);
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  .input-error,
+  .input-error:hover {
+    border-color: var(--color-error);
+  }
+  .input-error:focus {
+    box-shadow: inset 0 0 0 1px var(--color-error);
+  }
+
+  .select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231A1714' stroke-width='1'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .textarea {
+    resize: vertical;
+    min-height: 6rem;
+  }
+
+  .field-error {
+    font-size: 0.75rem;
+    color: var(--color-error);
+    margin-top: 0.25rem;
+  }
+
+  .field-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ── Cards ───────────────────────────────────────────── */
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+
+  .card-body {
+    padding: 1.75rem;
+  }
+
+  .card-header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .card-footer {
+    padding: 1rem 1.75rem;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-background);
+  }
+
+  /* ── Badges — the storefront's flat labels ───────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    line-height: 1;
+    border: 1px solid transparent;
+  }
+
+  .badge-primary   { background: var(--color-primary); color: var(--color-text-inverse); }
+  .badge-accent    { background: var(--color-accent-light); color: var(--color-accent-hover); }
+  .badge-success   { background: var(--color-success-bg); color: var(--color-success); }
+  .badge-error     { background: var(--color-error-bg); color: var(--color-error); }
+  .badge-warning   { background: var(--color-warning-bg); color: var(--color-warning); }
+  .badge-info      { background: var(--color-info-bg); color: var(--color-info); }
+  .badge-neutral   { background: var(--color-surface); color: var(--color-text-secondary); border-color: var(--color-border); }
+
+  /* ── Typography — the storefront's display scale ─────── */
+  .heading-display {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 1.05rem + 2.9vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.012em;
+    color: var(--color-text);
+  }
+
+  .heading-1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.625rem, 1.15rem + 1.9vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.012em;
+    color: var(--color-text);
+  }
+
+  .heading-2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.006em;
+    color: var(--color-text);
+  }
+
+  .heading-3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 1.875rem;
+    font-weight: 400;
+    line-height: 1.16;
+    color: var(--color-text);
+  }
+
+  /* The uppercase micro-label the storefront puts above every heading */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+
+  .text-body    { font-family: var(--font-body); font-size: 0.875rem; line-height: 1.5; color: var(--color-text); }
+  .text-small   { font-size: 0.8125rem; color: var(--color-text-secondary); }
+  .text-muted   { font-size: 0.8125rem; color: var(--color-text-muted); }
+
+  /* ── Divider ─────────────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background-color: var(--color-border);
+    border: none;
+  }
+
+  .divider-accent {
+    height: 1px;
+    width: 3rem;
+    background-color: var(--color-accent);
+    border: none;
+  }
+
+  /* ── Alert / Toast ───────────────────────────────────── */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid transparent;
+    font-size: 0.8125rem;
+  }
+  .alert-success { background: var(--color-success-bg); color: var(--color-success); border-color: var(--color-success-border); }
+  .alert-error   { background: var(--color-error-bg); color: var(--color-error); border-color: var(--color-error-border); }
+  .alert-warning { background: var(--color-warning-bg); color: var(--color-warning); border-color: var(--color-warning); }
+  .alert-info    { background: var(--color-info-bg); color: var(--color-info); border-color: var(--color-info); }
+
+  /* ── Spinner ─────────────────────────────────────────── */
+  .spinner {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-accent);
+    border-radius: var(--radius-round);
+    animation: spin 0.7s linear infinite;
+  }
+  .spinner-sm { width: 1rem; height: 1rem; }
+  .spinner-lg { width: 2rem; height: 2rem; border-width: 3px; }
+  .spinner-white { border-color: rgb(250 248 244 / 0.3); border-top-color: var(--color-text-inverse); }
+
+  /* ── Table ───────────────────────────────────────────── */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    background-color: var(--color-surface);
+  }
+
+  .table thead tr {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .table th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-muted);
+  }
+
+  .table td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    vertical-align: middle;
+  }
+
+  .table tbody tr:last-child td { border-bottom: none; }
+  .table tbody tr:hover { background-color: var(--color-background); }
+
+  /* ── Pagination ──────────────────────────────────────── */
+  .pagination {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+  .page-btn:hover { border-color: var(--color-text); color: var(--color-text); }
+  .page-btn.active { background-color: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+
+  /* ── Skeleton Loader ─────────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-raised) 25%,
+      var(--color-surface-overlay) 50%,
+      var(--color-surface-raised) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+
+  /* ── Modal / Overlay ─────────────────────────────────── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgb(26 23 20 / 0.45);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal {
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-xl);
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-sm { max-width: 28rem; }
+  .modal-md { max-width: 40rem; }
+  .modal-lg { max-width: 56rem; }
+}
+
+/* ── Admin Responsive Utilities ─────────────────────────── */
+/* Use these class names in admin pages for automatic mobile responsiveness */
+
+.admin-page {
+  padding: 2rem;
+  font-family: var(--font-body);
+}
+
+/* 2-column form grid → 1 column on mobile */
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.5rem;
+}
+
+/* 3-column form grid → 2 cols on tablet, 1 col on mobile */
+.admin-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+/* Main + sidebar split (product form) */
+.admin-content-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Always scroll tables horizontally */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+/* Page header row (title + action button) */
+.admin-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .admin-page { padding: 1rem; }
+  .admin-form-grid { grid-template-columns: 1fr; }
+  .admin-form-grid-3 { grid-template-columns: 1fr 1fr; }
+  .admin-content-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 479px) {
+  .admin-form-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ── Keyframes ──────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in  { animation: fade-in 0.25s ease forwards; }
+.animate-slide-up { animation: slide-up 0.3s ease forwards; }
+
+/* Thumbnails in tables: a percentage max-width inside an auto-sized cell
+   resolves to 0, so table images keep the size they are given. */
+table img { max-width: none; }
+
+/* Public demo: the sample-data ribbon along the bottom and the chip it folds into. */
+.demo-ribbon {
+  position: fixed; left: 50%; bottom: 1rem; z-index: 60;
+  display: flex; align-items: center; gap: 0.625rem;
+  width: max-content; max-width: calc(100vw - 2rem); padding: 0.375rem 0.375rem 0.375rem 1rem;
+  background: var(--color-text); color: var(--color-text-inverse);
+  font-size: 0.78rem; line-height: 1.4;
+  box-shadow: 0 6px 24px rgb(26 23 20 / 0.2);
+  transform: translateX(-50%);
+  animation: demo-ribbon-in 0.25s ease-out both;
+}
+.demo-ribbon a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.demo-ribbon__close {
+  display: grid; place-items: center; flex-shrink: 0; width: 1.75rem; height: 1.75rem;
+  background: none; border: 0; color: inherit; opacity: 0.75; cursor: pointer;
+}
+.demo-ribbon__close:hover, .demo-ribbon__close:focus-visible { opacity: 1; background: rgb(255 255 255 / 0.14); }
+.demo-chip {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2rem; padding: 0 0.75rem;
+  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border);
+  font-size: 0.75rem; font-weight: 600; cursor: pointer;
+  box-shadow: 0 4px 14px rgb(26 23 20 / 0.1);
+  animation: demo-ribbon-in 0.25s ease-out both;
+}
+.demo-chip__dot { width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--color-gold); }
+@keyframes demo-ribbon-in { from { opacity: 0; translate: 0 0.5rem; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 35rem) {
+  .demo-ribbon { white-space: nowrap; font-size: 0.75rem; }
+  .demo-ribbon__more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-ribbon, .demo-chip { animation: none; } }

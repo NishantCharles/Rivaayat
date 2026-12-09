@@ -1,0 +1,11 @@
+{
+  "name": "rivaayat",
+  "private": true,
+  "description": "Rivaayat: a made-to-measure menswear storefront and its admin dashboard, as a public demo on sample data.",
+  "scripts": {
+    "install:all": "npm ci --prefix storefront && npm ci --prefix dashboard",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "deploy": "npm run build && bash scripts/deploy.sh"
+  }
+}

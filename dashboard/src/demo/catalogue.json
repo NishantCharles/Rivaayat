@@ -1,0 +1,253 @@
+[
+ {
+  "id": "p-001",
+  "slug": "mehr-sherwani",
+  "title": "Mehr Sherwani",
+  "subtitle": "Indigo wool-silk sherwani with tonal zari piping",
+  "category": "sherwani",
+  "collection": "Mehtab · AW26",
+  "price": 74000,
+  "compareAt": null,
+  "labels": [
+   "bestseller"
+  ],
+  "rating": 4.8,
+  "reviewCount": 27,
+  "fabric": "Wool-silk blend, 340gsm",
+  "colours": [
+   "Deep Indigo",
+   "Slate"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-002",
+  "slug": "daraab-sherwani",
+  "title": "Daraab Sherwani",
+  "subtitle": "Raw silk sherwani with hand-worked zardozi at the placket",
+  "category": "sherwani",
+  "collection": "Mehtab · AW26",
+  "price": 128000,
+  "compareAt": null,
+  "labels": [
+   "new",
+   "made-to-order"
+  ],
+  "rating": 4.9,
+  "reviewCount": 38,
+  "fabric": "Raw silk with cotton canvas interlining",
+  "colours": [
+   "Saffron Dusk",
+   "Henna",
+   "Ivory"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-003",
+  "slug": "aftab-sherwani",
+  "title": "Aftab Sherwani",
+  "subtitle": "Archive sherwani in tissue and old zari — one piece only",
+  "category": "sherwani",
+  "collection": "The Archive",
+  "price": 145000,
+  "compareAt": null,
+  "labels": [
+   "archive"
+  ],
+  "rating": 5.0,
+  "reviewCount": 4,
+  "fabric": "Tissue silk with reclaimed zari",
+  "colours": [
+   "Burnished Copper"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-004",
+  "slug": "sartaj-shalwar-kameez",
+  "title": "Sartaj Shalwar Kameez",
+  "subtitle": "Handspun khadi shalwar kameez, unlined and unhurried",
+  "category": "shalwar-kameez",
+  "collection": "Everyday Handloom",
+  "price": 12900,
+  "compareAt": 15500,
+  "labels": [],
+  "rating": 4.7,
+  "reviewCount": 156,
+  "fabric": "Handspun khadi cotton",
+  "colours": [
+   "Moss",
+   "Undyed",
+   "Ink"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-005",
+  "slug": "nazm-shalwar-kameez",
+  "title": "Nazm Shalwar Kameez",
+  "subtitle": "Chanderi shalwar kameez with a mukaish scatter",
+  "category": "shalwar-kameez",
+  "collection": "Shab · Resort",
+  "price": 32000,
+  "compareAt": 39000,
+  "labels": [
+   "bestseller"
+  ],
+  "rating": 4.6,
+  "reviewCount": 64,
+  "fabric": "Handwoven chanderi",
+  "colours": [
+   "Terracotta",
+   "Bone"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-006",
+  "slug": "rehan-shalwar-kameez",
+  "title": "Rehan Shalwar Kameez",
+  "subtitle": "Silk shalwar kameez with a tonal thread-worked yoke",
+  "category": "shalwar-kameez",
+  "collection": "Mehtab · AW26",
+  "price": 38500,
+  "compareAt": null,
+  "labels": [
+   "new"
+  ],
+  "rating": 4.5,
+  "reviewCount": 33,
+  "fabric": "Mulberry silk, 22 momme",
+  "colours": [
+   "Sea Glass",
+   "Ivory"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-007",
+  "slug": "zafar-kurta-set",
+  "title": "Zafar Kurta Set",
+  "subtitle": "Banarasi tissue kurta with a real-zari placket",
+  "category": "kurta",
+  "collection": "Mehtab · AW26",
+  "price": 46000,
+  "compareAt": null,
+  "labels": [
+   "new"
+  ],
+  "rating": 4.9,
+  "reviewCount": 21,
+  "fabric": "Katan silk with tissue ground",
+  "colours": [
+   "Marigold",
+   "Champagne"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-008",
+  "slug": "gulzar-kurta-set",
+  "title": "Gulzar Kurta Set",
+  "subtitle": "Silk kurta with a hand-worked butti yoke",
+  "category": "kurta",
+  "collection": "Shab · Resort",
+  "price": 28500,
+  "compareAt": null,
+  "labels": [],
+  "rating": 4.5,
+  "reviewCount": 47,
+  "fabric": "Mulberry silk, 22 momme",
+  "colours": [
+   "Mulberry",
+   "Clay Rose"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-009",
+  "slug": "raahat-kurta",
+  "title": "Raahat Kurta",
+  "subtitle": "Handloom khadi kurta, unlined and unhurried",
+  "category": "kurta",
+  "collection": "Everyday Handloom",
+  "price": 8900,
+  "compareAt": 11500,
+  "labels": [],
+  "rating": 4.7,
+  "reviewCount": 156,
+  "fabric": "Handspun khadi cotton",
+  "colours": [
+   "Moss",
+   "Undyed",
+   "Ink"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-010",
+  "slug": "meher-waistcoat",
+  "title": "Meher Waistcoat",
+  "subtitle": "Brocade waistcoat cut to sit under a closed jacket",
+  "category": "waistcoat",
+  "collection": "Mehtab · AW26",
+  "price": 18500,
+  "compareAt": null,
+  "labels": [
+   "made-to-order"
+  ],
+  "rating": 4.7,
+  "reviewCount": 52,
+  "fabric": "Silk brocade with cotton back",
+  "colours": [
+   "Antique Gold",
+   "Henna",
+   "Ink"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-011",
+  "slug": "parvaaz-waistcoat",
+  "title": "Parvaaz Waistcoat",
+  "subtitle": "Quilted kantha waistcoat over reclaimed cotton",
+  "category": "waistcoat",
+  "collection": "Shab · Resort",
+  "price": 16500,
+  "compareAt": null,
+  "labels": [
+   "new"
+  ],
+  "rating": 4.9,
+  "reviewCount": 41,
+  "fabric": "Reclaimed cotton, three layers",
+  "colours": [
+   "Indigo",
+   "Rust"
+  ],
+  "inStock": true
+ },
+ {
+  "id": "p-012",
+  "slug": "shahzada-waistcoat",
+  "title": "Shahzada Waistcoat",
+  "subtitle": "Structured raw-silk waistcoat with a hand-cut jaali placket",
+  "category": "waistcoat",
+  "collection": "Mehtab · AW26",
+  "price": 24000,
+  "compareAt": null,
+  "labels": [
+   "made-to-order",
+   "bestseller"
+  ],
+  "rating": 5.0,
+  "reviewCount": 41,
+  "fabric": "Raw silk, canvassed front",
+  "colours": [
+   "Plum Shadow",
+   "Deep Indigo"
+  ],
+  "inStock": true
+ }
+]
